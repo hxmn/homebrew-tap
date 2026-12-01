@@ -1,6 +1,6 @@
 # AGENTS.md
 
-The Homebrew tap `hxmn/taps`: one formula per tool in `Formula/`, each
+The Homebrew tap `hxmn/tap`: one formula per tool in `Formula/`, each
 installing the prebuilt binary its GitHub release carries. Nothing is built
 here.
 
@@ -53,18 +53,18 @@ version.
    or reusing an old checksum. Re-run the failed job in the source repository
    instead.
 
-3. Check it. `brew` reads the tap's own clone at `$(brew --repo hxmn/taps)`, not
+3. Check it. `brew` reads the tap's own clone at `$(brew --repo hxmn/tap)`, not
    this checkout, so commit first (step 4) and pull it there. If the tap is not
-   installed yet, run `brew tap hxmn/taps "$PWD"` once. Homebrew refuses to load
+   installed yet, run `brew tap hxmn/tap "$PWD"` once. Homebrew refuses to load
    formulae from a tap it has not been told to trust, so also run
-   `brew trust hxmn/taps` once.
+   `brew trust hxmn/tap` once.
 
    ```sh
-   git -C "$(brew --repo hxmn/taps)" pull --ff-only
+   git -C "$(brew --repo hxmn/tap)" pull --ff-only
    brew style Formula/<name>.rb
-   brew audit --strict hxmn/taps/<name>
-   brew reinstall hxmn/taps/<name>
-   brew test hxmn/taps/<name>
+   brew audit --strict hxmn/tap/<name>
+   brew reinstall hxmn/tap/<name>
+   brew test hxmn/tap/<name>
    ```
 
    `brew reinstall` downloads the archive for this machine and verifies its
@@ -79,7 +79,7 @@ version.
 
    Then, once step 3 passes, push to `main`. Users get it on their next `brew update`.
 
-`brew livecheck --tap hxmn/taps` lists the formulae that are behind their
+`brew livecheck --tap hxmn/tap` lists the formulae that are behind their
 latest release.
 
 ## Adding a formula

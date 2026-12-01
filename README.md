@@ -1,4 +1,4 @@
-# hxmn/homebrew-taps
+# hxmn/homebrew-tap
 
 Homebrew formulae for my tools, installed from the prebuilt binaries each
 release publishes, on macOS (Apple silicon and Intel) and Linux (arm64 and
@@ -13,17 +13,17 @@ x86_64).
 ## Install
 
 ```sh
-brew install hxmn/taps/confed
-brew install hxmn/taps/jired
-brew install hxmn/taps/gled
+brew install hxmn/tap/confed
+brew install hxmn/tap/jired
+brew install hxmn/tap/gled
 ```
 
 or tap once and use the short names. Homebrew only loads formulae from a
 third-party tap you have trusted:
 
 ```sh
-brew tap hxmn/taps
-brew trust hxmn/taps
+brew tap hxmn/tap
+brew trust hxmn/tap
 brew install confed jired gled
 ```
 

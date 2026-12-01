@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Point a formula at a release: the version in its archive URLs, and the sha256
+# of each platform's archive as the release's own .sha256 files give it.
+#
+#   script/update <formula> [<version>]     version defaults to the latest release
+#
+# The formula is rewritten in a copy and replaced only once every archive it
+# names has a checksum, so a failure leaves it as it was.
+set -euo pipefail
+
+formula=${1:?usage: script/update <formula> [<version>]}
+file="Formula/$formula.rb"
+[ -f "$file" ] || { echo "no $file" >&2; exit 1; }
+repo="hxmn/$formula"
+
+version=${2:-$(gh release view -R "$repo" --json tagName -q .tagName)}
+version=${version#v}
+tag="v$version"
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+gh release download "$tag" -R "$repo" -D "$dir" -p '*.tar.gz.sha256'
+
+# The version the formula is at now, as its first archive URL spells it.
+current=$(grep -m1 -o "/releases/download/v[^/]*/" "$file" | sed 's|^/releases/download/v||; s|/$||')
+[ -n "$current" ] || { echo "no release URL in $file" >&2; exit 1; }
+
+cp "$file" "$dir/formula.rb"
+targets=$(grep -o "$formula-v$current-[a-z0-9_-]*\.tar\.gz" "$file" | sed "s/^$formula-v$current-//; s/\.tar\.gz$//")
+for target in $targets; do
+  # A platform that failed to build in the release has no .sha256.
+  sum_file="$dir/$formula-$tag-$target.tar.gz.sha256"
+  [ -f "$sum_file" ] || { echo "$tag has no archive for $target" >&2; exit 1; }
+  sum=$(cut -d' ' -f1 "$sum_file")
+  [[ $sum =~ ^[0-9a-f]{64}$ ]] || { echo "bad checksum for $target: $sum" >&2; exit 1; }
+  # The sha256 line that follows this target's url.
+  awk -v t="-$target.tar.gz" -v s="$sum" '
+    index($0, t) && /url "/ { print; want = 1; next }
+    want && /sha256 "/ { sub(/sha256 "[^"]*"/, "sha256 \"" s "\""); want = 0 }
+    { print }
+  ' "$dir/formula.rb" > "$dir/next.rb"
+  mv "$dir/next.rb" "$dir/formula.rb"
+done
+# The version is written only in the URLs: the tag and the archive name.
+sed "/url \"/s|v$current|$tag|g" "$dir/formula.rb" > "$dir/next.rb"
+
+cat "$dir/next.rb" > "$file"
+echo "$formula $version"

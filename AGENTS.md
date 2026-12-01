@@ -8,6 +8,7 @@ here.
 | --- | --- | --- |
 | `confed` | [hxmn/confed](https://github.com/hxmn/confed) | a `v*` tag is pushed |
 | `jired` | [hxmn/jired](https://github.com/hxmn/jired) | every push to `main` |
+| `gled` | [hxmn/gled](https://github.com/hxmn/gled) | a push to `main` that bumps the version |
 
 ## The archives a formula expects
 
@@ -24,8 +25,9 @@ Each release's workflow publishes, per target, an archive
 
 Linux uses the static musl builds, not the glibc ones, so a formula works on any
 distribution Homebrew runs on. A formula installs the binary and generates
-bash, zsh and fish completions from `<name> completion <shell>`. Its test checks
-that `<name> --version` names the formula's version.
+bash, zsh and fish completions from `<name> completion <shell>` (gled spells
+it `completions`). Its test checks that `<name> --version` names the formula's
+version.
 
 ## Updating a formula to a new release
 

@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
-# Point a formula at a release: the version in its archive URLs, and the sha256
-# of each platform's archive as the release's own .sha256 files give it.
+# Point a formula or cask at a release: the version, and the sha256 of each
+# archive as the release's own .sha256 files give it.
 #
-#   script/update <formula> [<version>]     version defaults to the latest release
+#   script/update <formula|cask> [<version>]     version defaults to the latest release
 #
-# The formula is rewritten in a copy and replaced only once every archive it
+# The file is rewritten in a copy and replaced only once every archive it
 # names has a checksum, so a failure leaves it as it was.
 set -euo pipefail
 
-formula=${1:?usage: script/update <formula> [<version>]}
-file="Formula/$formula.rb"
-[ -f "$file" ] || { echo "no $file" >&2; exit 1; }
+formula=${1:?usage: script/update <formula|cask> [<version>]}
 repo="hxmn/$formula"
 
 version=${2:-$(gh release view -R "$repo" --json tagName -q .tagName)}
@@ -19,6 +17,23 @@ tag="v$version"
 
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
+
+# A cask has one archive, its URL spelled with #{version}.
+cask="Casks/$formula.rb"
+if [ -f "$cask" ]; then
+  archive=$(grep -m1 -o 'url "[^"]*"' "$cask" | sed 's|^url "||; s|"$||; s|.*/||; s|#{version}|'"$version"'|g')
+  gh release download "$tag" -R "$repo" -D "$dir" -p "$archive.sha256"
+  sum=$(cut -d' ' -f1 "$dir/$archive.sha256")
+  [[ $sum =~ ^[0-9a-f]{64}$ ]] || { echo "bad checksum for $archive: $sum" >&2; exit 1; }
+  sed -e "s|^  version \"[^\"]*\"|  version \"$version\"|" \
+      -e "s|^  sha256 \"[^\"]*\"|  sha256 \"$sum\"|" "$cask" > "$dir/next.rb"
+  cat "$dir/next.rb" > "$cask"
+  echo "$formula $version"
+  exit
+fi
+
+file="Formula/$formula.rb"
+[ -f "$file" ] || { echo "no $file or $cask" >&2; exit 1; }
 gh release download "$tag" -R "$repo" -D "$dir" -p '*.tar.gz.sha256'
 
 # The version the formula is at now, as its first archive URL spells it.

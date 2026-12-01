@@ -9,6 +9,7 @@ x86_64).
 | [`confed`](https://github.com/hxmn/confed) | Confluence pages as Markdown files on your disk, synced like git |
 | [`jired`](https://github.com/hxmn/jired) | Offline-first CLI for working with Jira issues as Markdown files |
 | [`gled`](https://github.com/hxmn/gled) | Mirror GitLab projects locally and edit merge requests and issues as files |
+| [`aerospace`](https://github.com/hxmn/AeroSpace) (cask, macOS) | My fork of the AeroSpace tiling window manager |
 
 ## Install
 
@@ -16,6 +17,7 @@ x86_64).
 brew install hxmn/tap/confed
 brew install hxmn/tap/jired
 brew install hxmn/tap/gled
+brew install --cask hxmn/tap/aerospace
 ```
 
 or tap once and use the short names. Homebrew only loads formulae from a
@@ -29,6 +31,11 @@ brew install confed jired gled
 
 All come with bash, zsh and fish completions. `brew upgrade` picks up a new
 release once its formula here is updated.
+
+The `aerospace` cask won't install over an `/Applications/AeroSpace.app` that
+came from somewhere else: remove that one first (or `brew uninstall --cask
+aerospace` from another tap). The app is signed ad hoc, so grant it the
+Accessibility permission again after every install or upgrade.
 
 ## Maintaining
 

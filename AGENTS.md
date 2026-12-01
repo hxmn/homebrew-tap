@@ -1,14 +1,15 @@
 # AGENTS.md
 
 The Homebrew tap `hxmn/tap`: one formula per tool in `Formula/`, each
-installing the prebuilt binary its GitHub release carries. Nothing is built
-here.
+installing the prebuilt binary its GitHub release carries, and one cask in
+`Casks/` for a macOS app. Nothing is built here.
 
 | Formula | Source repository | Releases when |
 | --- | --- | --- |
 | `confed` | [hxmn/confed](https://github.com/hxmn/confed) | a `v*` tag is pushed |
 | `jired` | [hxmn/jired](https://github.com/hxmn/jired) | every push to `main` |
 | `gled` | [hxmn/gled](https://github.com/hxmn/gled) | a push to `main` that bumps the version |
+| `aerospace` (cask) | [hxmn/AeroSpace](https://github.com/hxmn/AeroSpace) | a `v*` tag is pushed |
 
 ## The archives a formula expects
 
@@ -28,6 +29,21 @@ distribution Homebrew runs on. A formula installs the binary and generates
 bash, zsh and fish completions from `<name> completion <shell>` (gled spells
 it `completions`). Its test checks that `<name> --version` names the formula's
 version.
+
+## The AeroSpace cask
+
+`Casks/aerospace.rb` installs the fork of AeroSpace in hxmn/AeroSpace. Its
+release workflow (`.github/workflows/release.yml` there) publishes
+`AeroSpace-v<version>.zip`, holding `AeroSpace-v<version>/AeroSpace.app`,
+`bin/aerospace`, `shell-completion/` and `manpage/`, plus
+`AeroSpace-v<version>.zip.sha256`. The app is universal, so there is one
+archive, and it is signed ad hoc rather than notarized: the cask strips the
+quarantine attribute, and every upgrade needs the Accessibility permission
+granted again.
+
+A cask is updated like a formula below, with `--cask` added to the `brew`
+commands and `Casks/` in place of `Formula/`. `script/update aerospace`
+rewrites its `version` and `sha256`.
 
 ## Updating a formula to a new release
 

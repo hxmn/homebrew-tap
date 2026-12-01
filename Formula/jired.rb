@@ -12,24 +12,24 @@ class Jired < Formula
   # every sha256 here from the release's .sha256 files; see AGENTS.md.
   on_macos do
     on_arm do
-      url "https://github.com/hxmn/jired/releases/download/v0.41.2/jired-v0.41.2-aarch64-apple-darwin.tar.gz"
-      sha256 "4aa2378e4b769a9b0a358dfd7127a2f42235131e0b826703b5fa814461206033"
+      url "https://github.com/hxmn/jired/releases/download/v0.43.0/jired-v0.43.0-aarch64-apple-darwin.tar.gz"
+      sha256 "23f096425757d06838645449664f78c99727c00d6f58497231c684abbe4ce34a"
     end
     on_intel do
-      url "https://github.com/hxmn/jired/releases/download/v0.41.2/jired-v0.41.2-x86_64-apple-darwin.tar.gz"
-      sha256 "3dd86e3350c62c68cf2485268af016d98bc98958298a34c623a91d43b79c69f5"
+      url "https://github.com/hxmn/jired/releases/download/v0.43.0/jired-v0.43.0-x86_64-apple-darwin.tar.gz"
+      sha256 "652c8ad0cf18e004e5b369f77a7074073c2f847c3f526fe95fa7745fd8b62e73"
     end
   end
 
   # The static musl builds: nothing to link against, whatever the host's glibc.
   on_linux do
     on_arm do
-      url "https://github.com/hxmn/jired/releases/download/v0.41.2/jired-v0.41.2-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "91f773b9ea6d15b3f99b20ded7d89e0b15e8773879d134103a382b5b8544bf7e"
+      url "https://github.com/hxmn/jired/releases/download/v0.43.0/jired-v0.43.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "d04d17e1237fe58cb7462a82786ecaeaa58a19cb862c3c5e38c9d0de44a2fa25"
     end
     on_intel do
-      url "https://github.com/hxmn/jired/releases/download/v0.41.2/jired-v0.41.2-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c3464f09dc62309abad6b4518b965943d59f881a812c7212113b42c8f76b65d7"
+      url "https://github.com/hxmn/jired/releases/download/v0.43.0/jired-v0.43.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "78da3b88417cefea6645f036197122d520e570a699ca19d7f78a93ac6fe0cdb4"
     end
   end
 

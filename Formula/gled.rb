@@ -1,6 +1,12 @@
 class Gled < Formula
   desc "Mirror GitLab projects locally and edit merge requests and issues as files"
   homepage "https://github.com/hxmn/gled"
+
+  # Release archives, one per platform. script/update rewrites the version and
+  # every sha256 here from the release's .sha256 files; see AGENTS.md.
+  # The default is the macOS Apple silicon build; Linux overrides it below.
+  url "https://github.com/hxmn/gled/releases/download/v0.19.2/gled-v0.19.2-aarch64-apple-darwin.tar.gz"
+  sha256 "ba9c7ea7940a0ccd300e0b327a76d844f89827874dae45eb2ed8fbed43f3a5bd"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
@@ -8,17 +14,10 @@ class Gled < Formula
     strategy :github_latest
   end
 
-  # Release archives, one per platform. script/update rewrites the version and
-  # every sha256 here from the release's .sha256 files; see AGENTS.md.
+  # Apple silicon only: there is no build for Intel Macs. The URL above still
+  # applies there, so the formula still loads and brew refuses to install it.
   on_macos do
-    on_arm do
-      url "https://github.com/hxmn/gled/releases/download/v0.19.2/gled-v0.19.2-aarch64-apple-darwin.tar.gz"
-      sha256 "ba9c7ea7940a0ccd300e0b327a76d844f89827874dae45eb2ed8fbed43f3a5bd"
-    end
-    on_intel do
-      url "https://github.com/hxmn/gled/releases/download/v0.19.2/gled-v0.19.2-x86_64-apple-darwin.tar.gz"
-      sha256 "e4f8cdc1de279c52ba7a6a398ea0e81324bb7f77d637b488e82242a48338b1f8"
-    end
+    depends_on arch: :arm64
   end
 
   # The static musl builds: nothing to link against, whatever the host's glibc.

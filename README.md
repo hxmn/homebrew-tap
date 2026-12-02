@@ -1,7 +1,7 @@
 # hxmn/homebrew-tap
 
 Homebrew formulae for my tools, installed from the prebuilt binaries each
-release publishes, on macOS (Apple silicon and Intel) and Linux (arm64 and
+release publishes, on macOS (Apple silicon only) and Linux (arm64 and
 x86_64).
 
 | Formula | What it is |
@@ -9,7 +9,7 @@ x86_64).
 | [`confed`](https://github.com/hxmn/confed) | Confluence pages as Markdown files on your disk, synced like git |
 | [`jired`](https://github.com/hxmn/jired) | Offline-first CLI for working with Jira issues as Markdown files |
 | [`gled`](https://github.com/hxmn/gled) | Mirror GitLab projects locally and edit merge requests and issues as files |
-| [`aerospace`](https://github.com/hxmn/AeroSpace) (cask, macOS) | My fork of the AeroSpace tiling window manager |
+| [`aerospace`](https://github.com/hxmn/AeroSpace) (cask, macOS on Apple silicon) | My fork of the AeroSpace tiling window manager |
 
 ## Install
 

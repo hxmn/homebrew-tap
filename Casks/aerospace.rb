@@ -14,6 +14,7 @@ cask "aerospace" do
     strategy :github_latest
   end
 
+  depends_on arch: :arm64
   depends_on macos: :ventura
 
   app "AeroSpace-v#{version}/AeroSpace.app"

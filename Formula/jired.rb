@@ -1,6 +1,12 @@
 class Jired < Formula
   desc "Offline-first CLI for working with Jira issues as Markdown files"
   homepage "https://github.com/hxmn/jired"
+
+  # Release archives, one per platform. script/update rewrites the version and
+  # every sha256 here from the release's .sha256 files; see AGENTS.md.
+  # The default is the macOS Apple silicon build; Linux overrides it below.
+  url "https://github.com/hxmn/jired/releases/download/v0.43.1/jired-v0.43.1-aarch64-apple-darwin.tar.gz"
+  sha256 "93454cc726c6c6513e503f49b46ad70533c1831341d47fcf1ff3826919f9831f"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
@@ -8,17 +14,10 @@ class Jired < Formula
     strategy :github_latest
   end
 
-  # Release archives, one per platform. script/update rewrites the version and
-  # every sha256 here from the release's .sha256 files; see AGENTS.md.
+  # Apple silicon only: there is no build for Intel Macs. The URL above still
+  # applies there, so the formula still loads and brew refuses to install it.
   on_macos do
-    on_arm do
-      url "https://github.com/hxmn/jired/releases/download/v0.43.1/jired-v0.43.1-aarch64-apple-darwin.tar.gz"
-      sha256 "93454cc726c6c6513e503f49b46ad70533c1831341d47fcf1ff3826919f9831f"
-    end
-    on_intel do
-      url "https://github.com/hxmn/jired/releases/download/v0.43.1/jired-v0.43.1-x86_64-apple-darwin.tar.gz"
-      sha256 "3a4ba8446b403a644e367646287de0aba60c1b45a0bfc868436312748712821b"
-    end
+    depends_on arch: :arm64
   end
 
   # The static musl builds: nothing to link against, whatever the host's glibc.

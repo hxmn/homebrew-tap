@@ -9,6 +9,7 @@ installing the prebuilt binary its GitHub release carries, and one cask in
 | `confed` | [hxmn/confed](https://github.com/hxmn/confed) | a `v*` tag is pushed |
 | `jired` | [hxmn/jired](https://github.com/hxmn/jired) | every push to `main` |
 | `gled` | [hxmn/gled](https://github.com/hxmn/gled) | a push to `main` that bumps the version |
+| `hx` | [hxmn/hx](https://github.com/hxmn/hx) | a `v*` tag is pushed |
 | `aerospace` (cask) | [hxmn/AeroSpace](https://github.com/hxmn/AeroSpace) | a `v*` tag is pushed |
 
 ## The archives a formula expects
